@@ -62,10 +62,7 @@ const MAX_IX_PER_TX = 22;
 // PDA helpers
 // ---------------------------------------------------------------------------
 
-async function findPda(
-  seeds: string[],
-  programId: Address,
-): Promise<Address> {
+async function findPda(seeds: string[], programId: Address): Promise<Address> {
   const [addr] = await getProgramDerivedAddress({
     programAddress: programId,
     seeds,

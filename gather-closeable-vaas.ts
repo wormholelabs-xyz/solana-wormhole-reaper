@@ -107,11 +107,11 @@ function base64ToBytes(b64: string): Uint8Array {
 
 function readU32LE(data: Uint8Array, offset: number): number {
   return (
-    ((data[offset] |
+    (data[offset] |
       (data[offset + 1] << 8) |
       (data[offset + 2] << 16) |
       (data[offset + 3] << 24)) >>>
-      0)
+    0
   );
 }
 
@@ -409,7 +409,9 @@ async function main() {
   const cutoffDate = new Date(cutoff * 1000).toISOString();
 
   console.error(`Network: ${network} | Program: ${config.programId}`);
-  console.error(`Retention: ${config.retentionSeconds}s | Cutoff: ${cutoffDate}`);
+  console.error(
+    `Retention: ${config.retentionSeconds}s | Cutoff: ${cutoffDate}`,
+  );
 
   const keys = await gatherCloseable(
     rpcUrl,

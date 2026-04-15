@@ -283,7 +283,9 @@ async function main() {
   console.log("Fetching SignatureSet account data...");
   const sigSetAddresses = signatureSets.map((s) => address(s));
   const sigSetData = await fetchSignatureSetData(rpcUrl, sigSetAddresses);
-  console.log(`  Resolved ${sigSetData.length}/${signatureSets.length} SignatureSets`);
+  console.log(
+    `  Resolved ${sigSetData.length}/${signatureSets.length} SignatureSets`,
+  );
 
   // Build instructions
   const ixs: Instruction[] = [];

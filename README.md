@@ -77,10 +77,10 @@ RPC_URL=https://... bun run gather-closeable-vaas.ts --network mainnet
 RPC_URL=https://... bun run gather-closeable-vaas.ts --network mainnet --limit 100
 ```
 
-| Flag        | Short | Default   | Description                                   |
-| ----------- | ----- | --------- | --------------------------------------------- |
-| `--network` | `-n`  | `mainnet` | `mainnet` or `devnet`                         |
-| `--limit`   | `-l`  | unlimited | Max number of SignatureSet pubkeys to return   |
+| Flag        | Short | Default   | Description                                  |
+| ----------- | ----- | --------- | -------------------------------------------- |
+| `--network` | `-n`  | `mainnet` | `mainnet` or `devnet`                        |
+| `--limit`   | `-l`  | unlimited | Max number of SignatureSet pubkeys to return |
 
 ### `close-signature-sets-and-posted-vaas.ts` -- Close SignatureSet + PostedVAA pairs
 
@@ -128,11 +128,24 @@ bun run gather-closeable-vaas.ts --network mainnet --limit 100 \
 
 ## Tests
 
+### Unit tests
+
 ```bash
 bun test
 ```
 
 Verifies that the transaction batching constants (`MAX_IX_PER_TX`) are the true maximums that fit within the v0 transaction size limit — 22 for `close_posted_message`, 11 for `close_signature_set_and_posted_vaa`.
+
+### Integration tests
+
+Prove that the on-chain Wormhole program rejects close attempts for accounts still within the retention window. These simulate transactions against a live cluster and check for the `Custom(21)` (`MessageWithinRetentionWindow`) error in the program logs.
+
+```bash
+RPC_URL=https://... NETWORK=devnet bun test close-posted-messages.integration.test.ts
+RPC_URL=https://... NETWORK=devnet bun test close-signature-sets-and-posted-vaas.integration.test.ts
+```
+
+The tests scan recent core bridge transactions to find accounts within retention. Skipped automatically when `RPC_URL` is not set.
 
 ---
 

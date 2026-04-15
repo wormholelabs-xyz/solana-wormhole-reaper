@@ -1,0 +1,28 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "Blockhash",
+    "blockhash",
+    "borsh",
+    "devnet",
+    "Devnet",
+    "Helius",
+    "keypair",
+    "lamports",
+    "Lamports",
+    "mainnet",
+    "pubkey",
+    "pubkeys",
+    "Pubkey",
+    "sigset",
+    "Solana",
+    "solana",
+    "sysvar",
+    "SYSVAR",
+    "Sysvar",
+    "vaas",
+    "Pdas"
+  ],
+  "ignorePaths": ["node_modules", "bun.lock"]
+}

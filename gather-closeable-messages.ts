@@ -78,11 +78,11 @@ function utf8ToBase58(utf8: string): string {
 function readU32LE(base64: string): number {
   const raw = atob(base64);
   return (
-    ((raw.charCodeAt(0) |
+    (raw.charCodeAt(0) |
       (raw.charCodeAt(1) << 8) |
       (raw.charCodeAt(2) << 16) |
       (raw.charCodeAt(3) << 24)) >>>
-      0)
+    0
   );
 }
 
@@ -215,9 +215,7 @@ async function main() {
   const cutoff = nowSeconds - config.retentionSeconds;
   const cutoffDate = new Date(cutoff * 1000).toISOString();
 
-  console.error(
-    `Network: ${network} | Program: ${config.programId}`,
-  );
+  console.error(`Network: ${network} | Program: ${config.programId}`);
   console.error(
     `Retention: ${config.retentionSeconds}s | Cutoff: ${cutoffDate}`,
   );
