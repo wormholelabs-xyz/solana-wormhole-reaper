@@ -55,8 +55,8 @@ const PAGE_SIZE = 10000;
 const MULTI_ACCOUNT_BATCH = 100;
 
 // Legacy PostedVAA accounts with submission_time == 0 are treated on-chain as
-// having this default timestamp (2026-04-10 in unix seconds).
-const DEFAULT_SUBMISSION_TIME = 1775833078;
+// having this default timestamp (2026-06-01 in unix seconds).
+const DEFAULT_SUBMISSION_TIME = 1780272000;
 
 // Hardcoded rejection of the initial mainnet guardian set (index 0, created at
 // timestamp 1628099186) — the on-chain check_active function always considers
